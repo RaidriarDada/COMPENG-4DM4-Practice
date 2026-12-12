@@ -1,0 +1,7 @@
+ldf f0, X(r1)
+mulf f4, f0, f2
+stf f4, Z(r1)
+addi r1, r1, #4
+ldf f0, X(r1)
+mulf f4, f0, f2
+stf f4, Z(r1)

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Scoreboarding simulator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scoreboard.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="app-header">
+      <svg class="chip" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
+        <rect x="11" y="11" width="26" height="26" rx="2"/>
+        <path d="M17 4v7m7-7v7m7-7v7M17 37v7m7-7v7m7-7v7M4 17h7m-7 7h7m-7 7h7m26-14h7m-7 7h7m-7 7h7"/>
+      </svg>
+      <div>
+        <h1>Scoreboarding simulator</h1>
+        <p>Trace out-of-order execution cycle by cycle.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel program" aria-labelledby="program-title">
+        <h2 id="program-title">Instruction program</h2>
+        <div class="toolbar">
+          <button type="button" id="open-file">Open file</button>
+          <input type="file" id="program-file" hidden>
+          <select id="example" aria-label="Load example">
+            <option value="" selected>Load example</option>
+            <option value="sax">Lecture SAX</option>
+            <option value="review">Review Session 1</option>
+          </select>
+        </div>
+        <form id="program-form" novalidate>
+          <div class="editor">
+            <div class="gutter" aria-hidden="true"><pre id="editor-lines"></pre></div>
+            <textarea id="source" aria-label="Assembly instructions" aria-describedby="program-count" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+          </div>
+          <p class="muted small" id="program-count"></p>
+          <div class="run-controls">
+            <label for="cycles">Cycles</label>
+            <input type="number" id="cycles" min="1" max="15" step="1" value="15" required>
+            <button class="primary" type="submit">Run simulation</button>
+          </div>
+          <p id="input-error" class="error" role="alert" hidden></p>
+        </form>
+        <details>
+          <summary>Timing and syntax</summary>
+          <div class="help small">
+            <p>Enter one instruction per line, up to eight. Blank lines and comments are allowed. Open file accepts plain text, including files with no extension.</p>
+            <dl>
+              <dt>Integer arithmetic</dt><dd><code>add r1, r2, r3</code><br><code>addi r1, r1, #4</code></dd>
+              <dt>Load and store</dt><dd><code>ldf f0, 4(r1)</code><br><code>stf f0, Z(r1)</code></dd>
+              <dt>Floating point</dt><dd><code>addf</code>, <code>subf</code>, <code>mulf</code>, <code>divf</code> use <code>destination, source1, source2</code>.</dd>
+            </dl>
+            <p>Review 1 timing. One DS, IS and W per cycle, with priority for the oldest eligible instruction. Separate units can execute together. FP takes two X cycles. ALU, Load and Store take one each.</p>
+            <p>W precedes same-cycle IS and DS. Stores reserve their slot through W. Register and reservation entries show the state at the end of each cycle. The simulator tracks scheduling and register dependencies.</p>
+          </div>
+        </details>
+      </section>
+
+      <div class="results">
+        <section class="panel" aria-labelledby="instruction-title">
+          <div class="section-head">
+            <h2 id="instruction-title">Instruction status</h2>
+            <span id="run-status" class="small muted" role="status"></span>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Instruction status table">
+            <table id="instruction-status" aria-labelledby="instruction-title"></table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="register-title">
+          <h2 id="register-title">Register status</h2>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Register status table">
+            <table id="register-status" aria-labelledby="register-title"></table>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="reservation-title">
+          <h2 id="reservation-title">Reservation status</h2>
+          <div class="toolbar reservation-toolbar">
+            <label for="reservation-cycle">Cycle</label>
+            <select id="reservation-cycle"></select>
+            <button id="previous-cycle" type="button" aria-label="Previous cycle">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg> Prev
+            </button>
+            <button id="next-cycle" type="button" aria-label="Next cycle">
+              Next <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+            </button>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Reservation status table">
+            <table id="reservation-status" aria-labelledby="reservation-title"></table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

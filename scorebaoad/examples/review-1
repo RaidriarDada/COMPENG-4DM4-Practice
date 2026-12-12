@@ -1,0 +1,6 @@
+ldf f0, 4(r0)
+mulf f2, f1, f0
+ldf f0, 8(r0)
+divf f1, f2, f0
+stf f1, 12(r0)
+addi r0, r0, 32
