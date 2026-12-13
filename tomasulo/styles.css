@@ -1,0 +1,24 @@
+.preset-field { display: grid; gap: 6px; padding-bottom: 15px; }
+.preset-field label { font-size: .9rem; font-weight: 650; }
+.preset-field p { line-height: 1.45; margin: 1px 0 0; }
+.editor textarea { min-height: 270px; }
+#inspect-cycle, #cycles { width: 73px; }
+.section-head h3, h3 { margin: 0; font-size: 1rem; letter-spacing: -.01em; }
+#reservation-title { margin: 16px 0 9px; }
+.cdb-panel .section-head { margin-bottom: 8px; }
+.cdb-panel button { min-height: 28px; padding: 3px 8px; font-size: .8rem; }
+.cdb-wrap { max-height: 204px; }
+.cdb-wrap thead th { position: sticky; top: 0; z-index: 1; }
+#cdb-status td:nth-child(3), #reservation-status td { font-family: var(--mono); }
+#register-status td { min-width: 49px; }
+#register-status thead th:first-child { z-index: 1; }
+.cycle-events { margin-top: 13px; }
+.cycle-events ul { margin: 10px 0 2px; padding-left: 23px; line-height: 1.55; }
+.scroll-hint { display: none; }
+
+@media (max-width: 760px) {
+  .editor textarea { min-height: 205px; height: 218px; }
+  #cdb-status { font-size: .8rem; }
+  #cdb-status :is(th, td) { padding-inline: 4px; }
+  .scroll-hint { display: block; margin: -3px 0 7px; font-size: .8rem; }
+}

@@ -1,0 +1,6 @@
+ldf f6, 34(r2)
+ldf f2, 45(r3)
+mulf f0, f2, f4
+subd f8, f6, f2
+divd f10, f0, f6
+addd f6, f8, f2
