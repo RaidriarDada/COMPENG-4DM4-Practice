@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cache coherence simulator</title>
+  <link rel="stylesheet" href="../scorebaoad/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="coherence.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="app-header">
+      <div>
+        <h1>Cache coherence simulator</h1>
+        <p>Trace MSI and MESI requests through frames <code>00</code> and <code>01</code>.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="panel program" aria-labelledby="setup-title">
+        <h2 id="setup-title">Trace setup</h2>
+        <div class="protocol-field">
+          <label for="example">Load example</label>
+          <select id="example">
+            <option value="" selected>Choose…</option>
+            <option value="msi">MSI · Practice 1</option>
+            <option value="mesi">MESI · Practice 2</option>
+          </select>
+        </div>
+
+        <form id="trace-form">
+          <div class="protocol-field">
+            <label for="protocol">Protocol</label>
+            <select id="protocol"><option>MSI</option><option>MESI</option></select>
+          </div>
+
+          <h3 id="initial-heading">Initial cache contents</h3>
+          <table class="initial-table" aria-labelledby="initial-heading">
+            <thead><tr><th scope="col">Frame</th><th scope="col">Tag bit</th><th scope="col">State</th></tr></thead>
+            <tbody id="initial-frames"></tbody>
+          </table>
+
+          <div class="trace-field">
+            <label for="source">Requests</label>
+            <p id="source-help" class="muted small"><code>Ld</code> and <code>St</code> are local. <code>LdM</code>, <code>StM</code>, and <code>UpgM</code> are incoming snoops.</p>
+            <textarea id="source" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="source-help fill-help" placeholder="1000 St&#10;1010 UpgM"></textarea>
+            <p id="fill-help" class="muted small" hidden>For a MESI load miss use <code>Ld (S)</code> when a peer holds the block or <code>Ld (E)</code> when none does.</p>
+          </div>
+          <button class="primary run-button" type="submit">Run trace</button>
+          <p class="error" id="trace-error" role="alert" hidden></p>
+        </form>
+
+        <details>
+          <summary>Address format and miss types</summary>
+          <div class="help small">
+            <p>Enter one request per line. In <code>1 00 1</code>, the bits specify tag, frame index, and offset. <code>1000</code> and <code>1001</code> share one line.</p>
+            <p>Local accesses use frame <code>00</code> or <code>01</code>. Incoming snoops for frames <code>10</code> and <code>11</code> leave the modeled cache alone.</p>
+            <p>A coherence miss would have hit without a peer invalidation. First access, conflict, and capacity misses appear as <strong>Miss</strong> in the worksheet. Select a step to see the classification.</p>
+          </div>
+        </details>
+      </section>
+
+      <div class="results">
+        <section class="panel" aria-labelledby="worksheet-title">
+          <div class="section-head">
+            <h2 id="worksheet-title">Cache trace</h2>
+            <span id="run-status" class="muted small" role="status"></span>
+          </div>
+          <p class="worksheet-help muted small">Each request row shows the contents before access. The End row shows the final cache.</p>
+          <p class="scroll-note muted small">Scroll the table for requests and outcomes.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Cache trace table">
+            <table id="worksheet">
+              <thead>
+                <tr><th scope="col">Step</th><th scope="col">Frame 00</th><th scope="col">Frame 01</th><th scope="col">Request</th><th scope="col">Outcome / action</th></tr>
+              </thead>
+              <tbody id="trace-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="step-detail" class="panel" aria-labelledby="step-title" hidden>
+          <div class="section-head">
+            <h2 id="step-title">Step detail</h2>
+            <div class="toolbar">
+              <button id="previous-step" type="button" aria-label="Previous step">Prev</button>
+              <button id="next-step" type="button" aria-label="Next step">Next</button>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="address" aria-label="Request address fields">
+              <div><span>Tag</span><strong id="tag-bit"></strong></div>
+              <div><span>Frame index</span><strong id="frame-bits"></strong></div>
+              <div><span>Offset</span><strong id="offset-bit"></strong></div>
+            </div>
+            <div id="decision" aria-live="polite">
+              <p id="step-request" class="step-request"></p>
+              <p id="step-change"></p>
+              <p id="step-action" class="small"></p>
+              <p id="step-reason" class="small muted"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
